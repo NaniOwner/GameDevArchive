@@ -1,0 +1,31 @@
+---
+import Container from "./Container.astro";
+import Icon from "./Icon.astro";
+import { SITE, SECTIONS } from "../consts";
+import { url } from "../lib/content";
+const links = [
+  ["", "Home"],
+  ...Object.entries(SECTIONS).map(([key, value]) => [key + "/", value.title]),
+  ["about/", "About"],
+];
+const current = Astro.url.pathname;
+---
+<header class="site-header" data-pagefind-ignore="all">
+  <Container>
+    <div class="header-row">
+      <a class="brand" href={url()}><span class="brand-icon"><Icon name="brand" size={19} /></span>{SITE.NAME}</a>
+      <nav aria-label="주 메뉴" id="main-nav" class="main-nav">
+        {links.map(([path, title]) => {
+          const href = url(path);
+          const active = path ? current.startsWith(href) : current === href;
+          return <a href={href} aria-current={active ? "page" : undefined}>{title}</a>;
+        })}
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" aria-label="검색" href={url("search/")}><Icon name="search" size={18} /></a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="라이트 모드" aria-pressed="false"><Icon name="theme" size={18} /></button>
+        <button class="icon-button mobile-toggle" id="nav-toggle" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="main-nav"><Icon name="menu" size={19} /></button>
+      </div>
+    </div>
+  </Container>
+</header>

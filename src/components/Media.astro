@@ -1,0 +1,22 @@
+---
+import { assetUrl } from "../lib/content";
+interface Props {
+  kind?: "image" | "video";
+  src: string;
+  alt: string;
+  poster?: string;
+  caption?: string;
+}
+const { kind = "image", src, alt, poster, caption } = Astro.props;
+---
+<figure>
+  {kind === "video" ? (
+    <video controls playsinline preload="metadata" aria-label={alt} poster={poster ? assetUrl(poster) : undefined}>
+      <source src={assetUrl(src)} />
+      브라우저에서 동영상을 재생할 수 없습니다.
+    </video>
+  ) : (
+    <img src={assetUrl(src)} alt={alt} loading="lazy" />
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

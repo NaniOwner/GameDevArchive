@@ -1,0 +1,80 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../consts";
+import { url } from "../lib/content";
+import "../styles/global.css";
+
+interface Props { title: string; description?: string; noIndex?: boolean }
+const { title, description = SITE.DESCRIPTION, noIndex = false } = Astro.props;
+const pageTitle = title === SITE.NAME ? title : title + " | " + SITE.NAME;
+---
+<!doctype html>
+<html lang="ko" id="top" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <noscript>
+      <style is:inline>
+        @media (max-width: 880px) {
+          .header-row { flex-wrap: wrap; }
+          .main-nav { display: flex; position: static; order: 3; width: 100%; padding-inline: 0; border: 0; }
+          #nav-toggle, #theme-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+    {noIndex && <meta name="robots" content="noindex" />}
+    {Astro.site && !noIndex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle("dark", localStorage.getItem("archive-theme") !== "light");
+      } catch { /* Keep the default theme when storage is unavailable. */ }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 이동</a>
+    <Header />
+    <main id="main" data-pagefind-body={!noIndex ? "" : undefined}>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>("#theme-toggle");
+      const root = document.documentElement;
+      function syncThemeButton() {
+        themeButton?.setAttribute("aria-pressed", String(!root.classList.contains("dark")));
+      }
+      themeButton?.addEventListener("click", () => {
+        const dark = root.classList.toggle("dark");
+        syncThemeButton();
+        try { localStorage.setItem("archive-theme", dark ? "dark" : "light"); } catch {}
+      });
+      syncThemeButton();
+      const navButton = document.querySelector<HTMLButtonElement>("#nav-toggle");
+      const nav = document.querySelector("#main-nav");
+      navButton?.addEventListener("click", () => {
+        const open = nav?.classList.toggle("is-open") ?? false;
+        navButton.setAttribute("aria-expanded", String(open));
+      });
+      nav?.addEventListener("keydown", (event) => {
+        if ((event as KeyboardEvent).key !== "Escape") return;
+        nav.classList.remove("is-open");
+        navButton?.setAttribute("aria-expanded", "false");
+        navButton?.focus();
+      });
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("has-entered");
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.04 });
+        document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+      }
+    </script>
+  </body>
+</html>

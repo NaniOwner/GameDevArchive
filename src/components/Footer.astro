@@ -1,0 +1,19 @@
+---
+import Container from "./Container.astro";
+import { PROFILE, SITE } from "../consts";
+import { assetUrl, url } from "../lib/content";
+---
+<footer class="site-footer" data-pagefind-ignore="all">
+  <Container>
+    <div class="footer-row">
+      <span>{SITE.NAME}</span>
+      <div class="footer-links">
+        {PROFILE.github && <a href={PROFILE.github}>GitHub</a>}
+        {PROFILE.email && <a href={"mailto:" + PROFILE.email}>연락처</a>}
+        {PROFILE.resume && <a href={assetUrl(PROFILE.resume)}>이력서</a>}
+        <a href={url("about/")}>About</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths } from "astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import Container from "../../components/Container.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ArrowCard from "../../components/ArrowCard.astro";
+import WikiNav from "../../components/WikiNav.astro";
+import Icon from "../../components/Icon.astro";
+import { SECTIONS } from "../../consts";
+import { entriesFor, entryUrl, type Section } from "../../lib/content";
+
+export const getStaticPaths = (() => (Object.keys(SECTIONS) as Section[]).map((section) => ({
+  params: { section }, props: { section },
+}))) satisfies GetStaticPaths;
+
+interface Props { section: Section }
+const { section } = Astro.props;
+const { title, subtitle } = SECTIONS[section];
+const entries = await entriesFor(section);
+const projects = entries.filter((item) => item.collection === "projects").sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
+const wiki = entries.filter((item) => item.collection === "wiki");
+const resources = entries.filter((item) => item.collection === "resources");
+const categories = [...new Set(entries.map((item) => item.data.category))].sort();
+const tags = [...new Set(entries.flatMap((item) => item.data.tags))].sort();
+---
+<PageLayout title={title} description={subtitle}>
+  <Container wide={section === "wiki"}>
+    <div class="page-heading"><h1>{title}</h1><p>{subtitle}</p></div>
+    {section === "projects" ? (
+      <div class="project-grid">{projects.map((entry) => <ProjectCard entry={entry} />)}</div>
+    ) : section === "wiki" ? (
+      <div class="reader-grid wiki-reader">
+        <WikiNav entries={wiki} />
+        <div class="entry-list">{wiki.map((entry) => <ArrowCard entry={entry} />)}</div>
+      </div>
+    ) : section === "resources" ? (
+      <div class="resource-grid">
+        {categories.map((category) => <section class="resource-group"><h2>{category}</h2><ul>
+          {resources.filter((item) => item.data.category === category).map((item) => <li>
+            <a href={item.data.url}>{item.data.title} <Icon name="external" size={15} /></a>
+            <p>{item.data.description}</p><a class="resource-note" href={entryUrl(item)}>활용 메모</a>
+          </li>)}
+        </ul></section>)}
+      </div>
+    ) : (
+      <div class="index-list">
+        <form id="entry-filters" class="filters" hidden data-pagefind-ignore="all">
+          <label>카테고리<select name="category"><option value="">전체</option>{categories.map((value) => <option value={value}>{value}</option>)}</select></label>
+          <label>태그<select name="tag"><option value="">전체</option>{tags.map((value) => <option value={value}>{value}</option>)}</select></label>
+        </form>
+        <div class="entry-list">{entries.map((entry) => <ArrowCard entry={entry} />)}</div>
+        <p id="filter-empty" role="status" hidden>이 필터에 해당하는 글이 없습니다.</p>
+      </div>
+    )}
+    {entries.length === 0 && <p class="muted">게시된 문서가 없습니다.</p>}
+  </Container>
+</PageLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#entry-filters");
+  if (form) {
+    const empty = document.querySelector<HTMLElement>("#filter-empty");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-entry]"));
+    const categoryField = form.elements.namedItem("category") as HTMLSelectElement;
+    const tagField = form.elements.namedItem("tag") as HTMLSelectElement;
+    const query = new URLSearchParams(location.search);
+    categoryField.value = query.get("category") ?? "";
+    tagField.value = query.get("tag") ?? "";
+    if (categoryField.selectedIndex < 0) categoryField.value = "";
+    if (tagField.selectedIndex < 0) tagField.value = "";
+    function applyFilters() {
+      let visible = 0;
+      for (const card of cards) {
+        const tags: string[] = JSON.parse(card.dataset.tags ?? "[]");
+        card.hidden = Boolean((categoryField.value && card.dataset.category !== categoryField.value)
+          || (tagField.value && !tags.includes(tagField.value)));
+        if (!card.hidden) visible++;
+      }
+      if (empty) empty.hidden = visible > 0 || cards.length === 0;
+    }
+    form.hidden = cards.length === 0;
+    form.addEventListener("change", () => {
+      for (const field of [categoryField, tagField]) {
+        if (field.value) query.set(field.name, field.value);
+        else query.delete(field.name);
+      }
+      const params = query.toString();
+      history.replaceState(null, "", location.pathname + (params ? "?" + params : ""));
+      applyFilters();
+    });
+    applyFilters();
+  }
+</script>

@@ -1,0 +1,56 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Container from "../components/Container.astro";
+import Icon from "../components/Icon.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ArrowCard from "../components/ArrowCard.astro";
+import { PROFILE, SITE } from "../consts";
+import { assetUrl, entriesFor, url } from "../lib/content";
+
+const [projects, blog, devlog] = await Promise.all([entriesFor("projects"), entriesFor("blog"), entriesFor("devlog")]);
+projects.sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
+---
+<PageLayout title={SITE.NAME}>
+  <Container>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Unreal Engine · C++</p>
+        <h1>{PROFILE.headline}</h1>
+        <p class="hero-summary">{PROFILE.summary}</p>
+        <div class="hero-actions">
+          <a class="button primary" href={url("projects/")}>프로젝트 보기 <Icon name="arrow" size={16} /></a>
+          <a class="button" href={url("blog/")}>기술 블로그</a>
+          {PROFILE.github && <a class="button" href={PROFILE.github}>GitHub</a>}
+          {PROFILE.email && <a class="button" href={"mailto:" + PROFILE.email}>연락처</a>}
+          {PROFILE.resume && <a class="button" href={assetUrl(PROFILE.resume)}>이력서</a>}
+          {!PROFILE.github && !PROFILE.email && !PROFILE.resume && <a class="button" href={url("about/")}>프로필</a>}
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-orbit orbit-c"></div>
+        <div class="hero-node node-a"></div><div class="hero-node node-b"></div><div class="hero-node node-c"></div>
+        <div class="hero-core"><Icon name="code" size={49} /></div>
+      </div>
+    </section>
+    <ul class="stack-list" aria-label="주요 기술 스택">
+      {PROFILE.stack.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <section class="home-section" data-reveal>
+      <div class="section-heading">
+        <h2>대표 프로젝트</h2>
+        <a class="text-link" href={url("projects/")}>모든 프로젝트 <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="project-grid">{projects.slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE).map((entry) => <ProjectCard entry={entry} />)}</div>
+    </section>
+    <div class="recent-grid" data-reveal>
+      {[{ title: "최근 기술 글", path: "blog/", entries: blog }, { title: "최근 개발 일지", path: "devlog/", entries: devlog }].map((group) =>
+        <section>
+          <div class="section-heading"><h2>{group.title}</h2><a class="text-link" href={url(group.path)}>전체 보기 <Icon name="arrow" size={16} /></a></div>
+          <div class="entry-list">{group.entries.slice(0, SITE.NUM_POSTS_ON_HOMEPAGE).map((entry) => <ArrowCard entry={entry} />)}</div>
+        </section>
+      )}
+    </div>
+  </Container>
+</PageLayout>

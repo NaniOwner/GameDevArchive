@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { assetUrl } from "../lib/content";
+import Icon from "./Icon.astro";
+interface Props { entry: CollectionEntry<"projects">; detail?: boolean }
+const { entry, detail = false } = Astro.props;
+const { image, imageAlt, video, artwork, title } = entry.data;
+---
+{detail && video ? (
+  <video class="project-media" controls playsinline preload="metadata" poster={image ? assetUrl(image) : undefined} aria-label={title + " 플레이 영상"}>
+    <source src={assetUrl(video)} />
+    브라우저에서 동영상을 재생할 수 없습니다.
+  </video>
+) : image ? (
+  <img class="project-media" src={assetUrl(image)} alt={imageAlt ?? title} loading="lazy" />
+) : (
+  <div class:list={["project-media", "media-placeholder", artwork]}>
+    <div class="scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="media-label"><Icon name="image" size={15} /> {detail ? "플레이 영상 · 스크린샷 준비 중" : "스크린샷 준비 중"}</span>
+  </div>
+)}

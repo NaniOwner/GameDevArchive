@@ -1,0 +1,15 @@
+---
+import type { Entry } from "../lib/content";
+import { entryUrl, formatDate } from "../lib/content";
+import Icon from "./Icon.astro";
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+---
+<a class="entry-card" href={entryUrl(entry)} data-entry data-category={entry.data.category} data-tags={JSON.stringify(entry.data.tags)}>
+  <div>
+    <span class="entry-meta">{entry.data.category} <span aria-hidden="true">·</span> <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time></span>
+    <h3>{entry.data.title}</h3>
+    <p>{entry.data.description}</p>
+  </div>
+  <Icon name="arrow" size={18} />
+</a>

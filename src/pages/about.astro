@@ -1,0 +1,25 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Container from "../components/Container.astro";
+import { PROFILE } from "../consts";
+import { assetUrl, url } from "../lib/content";
+---
+<PageLayout title="About" description={PROFILE.summary}>
+  <Container>
+    <div class="page-heading"><h1>About</h1><p>{PROFILE.headline}</p></div>
+    <article class="prose">
+      <h2>소개</h2>
+      <p>{PROFILE.summary}</p>
+      <h2>기술 스택</h2>
+      <ul>{PROFILE.stack.map((skill) => <li>{skill}</li>)}</ul>
+      <h2>개발 경험</h2>
+      <p><a href={url("projects/")}>프로젝트</a>에서 Unreal Engine 팀 프로젝트의 전투, AI, 스폰 및 멀티플레이 시스템과 협동 게임 기획을 확인할 수 있습니다.</p>
+      <h2>연락처와 이력서</h2>
+      <dl>
+        <dt>GitHub</dt><dd>{PROFILE.github ? <a href={PROFILE.github}>{PROFILE.github}</a> : "링크 준비 중"}</dd>
+        <dt>이메일</dt><dd>{PROFILE.email ? <a href={"mailto:" + PROFILE.email}>{PROFILE.email}</a> : "연락처 준비 중"}</dd>
+        <dt>이력서</dt><dd>{PROFILE.resume ? <a href={assetUrl(PROFILE.resume)}>이력서 열기</a> : "이력서 준비 중"}</dd>
+      </dl>
+    </article>
+  </Container>
+</PageLayout>

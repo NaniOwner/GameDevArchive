@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { entryUrl, wikiGroups } from "../lib/content";
+interface Props { entries: CollectionEntry<"wiki">[]; active?: string }
+const { entries, active } = Astro.props;
+---
+<aside class="wiki-nav" data-pagefind-ignore="all">
+  <nav aria-label="위키 문서">
+    <p class="rail-title">문서 탐색</p>
+    {[...wikiGroups(entries)].map(([group, pages]) =>
+      <section class="wiki-group">
+        <h2>{group}</h2>
+        <ul>{pages.map((page) => <li><a href={entryUrl(page)} aria-current={page.id === active ? "page" : undefined}>{page.data.title}</a></li>)}</ul>
+      </section>
+    )}
+  </nav>
+</aside>

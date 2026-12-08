@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { entryUrl } from "../lib/content";
+import ProjectMedia from "./ProjectMedia.astro";
+import Icon from "./Icon.astro";
+interface Props { entry: CollectionEntry<"projects"> }
+const { entry } = Astro.props;
+---
+<a class="project-card" href={entryUrl(entry)}>
+  <ProjectMedia entry={entry} />
+  <div class="project-card-body">
+    <span class="project-status">{entry.data.status}</span>
+    <h3>{entry.data.title}<Icon name="arrow" size={19} /></h3>
+    <p>{entry.data.description}</p>
+    <ul class="tags">{entry.data.stack.slice(0, 4).map((tag) => <li>{tag}</li>)}</ul>
+  </div>
+</a>

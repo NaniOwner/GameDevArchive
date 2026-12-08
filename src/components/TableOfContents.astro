@@ -1,0 +1,12 @@
+---
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const headings = Astro.props.headings.filter(({ depth }) => depth >= 2 && depth <= 4);
+---
+{headings.length > 0 && (
+  <aside class="toc" data-pagefind-ignore="all">
+    <nav aria-label="이 문서의 목차">
+      <p class="rail-title">이 문서의 목차</p>
+      <ul>{headings.map(({ depth, slug, text }) => <li class:list={["toc-level", "level-" + depth]}><a href={"#" + slug}>{text}</a></li>)}</ul>
+    </nav>
+  </aside>
+)}
