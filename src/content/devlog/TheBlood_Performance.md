@@ -4,6 +4,7 @@ description: "프로젝트의 런타임비용을 줄이기위해 고민한내용
 date: 2026-11-24
 tags: ["Unreal Engine", "Multiplayer", "C++"]
 category: "The Blood"
+draft: false
 ---
 
 ## AI·전투 처리
