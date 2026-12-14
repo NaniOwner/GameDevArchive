@@ -10,7 +10,8 @@ status: "Planning / R&D"
 # period: "확정된 개발 기간"
 # team: "확정된 개발 인원"
 # role: "확정된 담당 역할"
-stack: ["Unreal Engine 5"]
+# engine: "Unreal Engine 5"
+stack: ["C++"]
 # image: images/project.webp
 # imageAlt: "스크린샷 설명"
 # video: videos/project.mp4

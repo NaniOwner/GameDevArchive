@@ -20,6 +20,7 @@ const project = metadata.extend({
   period: z.string().optional(),
   team: z.string().optional(),
   role: z.string().optional(),
+  engine: z.string().optional(),
   stack: z.array(z.string()).default([]),
   image: z.string().optional(),
   imageAlt: z.string().optional(),

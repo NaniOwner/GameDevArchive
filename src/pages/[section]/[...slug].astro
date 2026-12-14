@@ -65,6 +65,7 @@ const isWiki = entry.collection === "wiki";
             <div><dt>개발 기간</dt><dd>{project.data.period ?? "확인 후 추가"}</dd></div>
             <div><dt>개발 인원</dt><dd>{project.data.team ?? "확인 후 추가"}</dd></div>
             <div><dt>담당 역할</dt><dd>{project.data.role ?? "확인 후 추가"}</dd></div>
+            {project.data.engine && <div><dt>사용 엔진</dt><dd>{project.data.engine}</dd></div>}
             <div class="fact-stack"><dt>기술 스택</dt><dd>{project.data.stack.join(" · ") || "검토 중"}</dd></div>
           </dl>
           <ProjectMedia entry={project} detail />

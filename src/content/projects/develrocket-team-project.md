@@ -5,8 +5,11 @@ date: 2026-12-08
 tags: ["Unreal Engine", "C++", "GAS", "AI", "Multiplayer", "PCG"]
 category: "Unreal Engine"
 status: "Team Project"
-role: "게임플레이 프로그래밍 · 몬스터 전투 및 AI"
-stack: ["Unreal Engine 5", "C++", "GAS", "Behavior Tree", "AI Perception", "PCG", "Object Pooling", "Multiplayer Replication", "Animation Blueprint", "Unreal Insights"]
+period: "약 한 달"
+team: "3명"
+role: "PCG · AI 시스템 · 최적화"
+engine: "Unreal Engine 5"
+stack: ["C++", "GAS", "Behavior Tree", "AI Perception", "PCG", "Object Pooling", "Multiplayer Replication", "Animation Blueprint", "Unreal Insights"]
 artwork: "city"
 featuredOrder: 1
 ---
