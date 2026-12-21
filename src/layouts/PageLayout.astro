@@ -15,15 +15,6 @@ const pageTitle = title === SITE.NAME ? title : title + " | " + SITE.NAME;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <noscript>
-      <style is:inline>
-        @media (max-width: 880px) {
-          .header-row { flex-wrap: wrap; }
-          .main-nav { display: flex; position: static; order: 3; width: 100%; padding-inline: 0; border: 0; }
-          #nav-toggle, #theme-toggle { display: none; }
-        }
-      </style>
-    </noscript>
     {noIndex && <meta name="robots" content="noindex" />}
     {Astro.site && !noIndex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
@@ -33,6 +24,15 @@ const pageTitle = title === SITE.NAME ? title : title + " | " + SITE.NAME;
         document.documentElement.classList.toggle("dark", localStorage.getItem("archive-theme") !== "light");
       } catch { /* Keep the default theme when storage is unavailable. */ }
     </script>
+    <noscript>
+      <style is:inline>
+        @media (max-width: 880px) {
+          .header-row { flex-wrap: wrap; }
+          .main-nav { display: flex; position: static; order: 3; width: 100%; padding-inline: 0; border: 0; }
+          #nav-toggle, #theme-toggle { display: none; }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 이동</a>
