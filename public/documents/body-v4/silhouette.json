@@ -1,0 +1,61 @@
+{
+  "source": "turnaround-v4.png",
+  "row_range": [
+    152,
+    1008
+  ],
+  "width": 1536,
+  "height": 1024,
+  "centers": [
+    308.5,
+    768.5,
+    1227.5
+  ],
+  "reference_rule": "min(rgb)<238 and mean(rgb)<243; main connected component with enclosed holes filled",
+  "render_rule": "Blender orthographic RGBA. Downsample by 3 to reference scale, alpha>127.",
+  "units": "design pixels; IoU only measures 2D silhouette area, no color, identity or depth",
+  "views": {
+    "Front": {
+      "ref_vs_character": {
+        "iou": 0.9586212902543559,
+        "avg_abserr_edge_px": 2.0676779463243875,
+        "p95_abserr_edge_px": 5.0,
+        "mask_rows": 857
+      },
+      "character_vs_lod1": {
+        "iou": 0.9986864841772354,
+        "avg_abserr_edge_px": 0.0705950991831972,
+        "p95_abserr_edge_px": 1.0,
+        "mask_rows": 857
+      }
+    },
+    "Side": {
+      "ref_vs_character": {
+        "iou": 0.9809690304163577,
+        "avg_abserr_edge_px": 0.9462616822429907,
+        "p95_abserr_edge_px": 3.0,
+        "mask_rows": 856
+      },
+      "character_vs_lod1": {
+        "iou": 0.998274471136608,
+        "avg_abserr_edge_px": 0.062427071178529754,
+        "p95_abserr_edge_px": 1.0,
+        "mask_rows": 857
+      }
+    },
+    "Back": {
+      "ref_vs_character": {
+        "iou": 0.9610623841877702,
+        "avg_abserr_edge_px": 1.5495915985997666,
+        "p95_abserr_edge_px": 4.0,
+        "mask_rows": 857
+      },
+      "character_vs_lod1": {
+        "iou": 0.9986609960913838,
+        "avg_abserr_edge_px": 0.07292882147024504,
+        "p95_abserr_edge_px": 1.0,
+        "mask_rows": 857
+      }
+    }
+  }
+}

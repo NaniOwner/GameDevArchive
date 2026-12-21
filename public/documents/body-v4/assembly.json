@@ -1,0 +1,83 @@
+[
+  {
+    "full": "Character_V4",
+    "body": "Parts/Body_V4",
+    "head": "Parts/Head_Matched_V4",
+    "sharedJoints": 55,
+    "bindMatrixMaxError": 0.0,
+    "positions_normals_uv_skin_indices_morphs_identical": true,
+    "max_abs_tangent_component_difference": 0.00010001659393310547,
+    "frames": [
+      0,
+      27,
+      43,
+      75,
+      91,
+      111,
+      127,
+      154,
+      164,
+      197,
+      221,
+      232,
+      254,
+      274,
+      300
+    ],
+    "posedMaxCoordinateDeltaMM": 0
+  },
+  {
+    "full": "Alternate/Character_Down_V4",
+    "body": "Parts/Body_V4",
+    "head": "Alternate/Head_Down_Matched_V4",
+    "sharedJoints": 55,
+    "bindMatrixMaxError": 0.0,
+    "positions_normals_uv_skin_indices_morphs_identical": true,
+    "max_abs_tangent_component_difference": 0.00010001659393310547,
+    "frames": [
+      0,
+      27,
+      43,
+      75,
+      91,
+      111,
+      127,
+      154,
+      164,
+      197,
+      221,
+      232,
+      254,
+      274,
+      300
+    ],
+    "posedMaxCoordinateDeltaMM": 0
+  },
+  {
+    "full": "LOD1/Character_V4_LOD1",
+    "body": "LOD1/Body_V4_LOD1",
+    "head": "LOD1/Head_Matched_V4_LOD1",
+    "sharedJoints": 55,
+    "bindMatrixMaxError": 0.0,
+    "positions_normals_uv_skin_indices_morphs_identical": true,
+    "max_abs_tangent_component_difference": 0.00010000169277191162,
+    "frames": [
+      0,
+      27,
+      43,
+      75,
+      91,
+      111,
+      127,
+      154,
+      164,
+      197,
+      221,
+      232,
+      254,
+      274,
+      300
+    ],
+    "posedMaxCoordinateDeltaMM": 0
+  }
+]

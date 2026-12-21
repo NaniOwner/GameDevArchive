@@ -1,0 +1,44 @@
+{
+  "method": "Blender BVHTree, sampled geometry. Self tests exclude faces sharing one or more vertex IDs.",
+  "self_tests": [
+    "Pulse_Suit",
+    "Pulse_Skin",
+    "Pulse_Court"
+  ],
+  "pair_tests": [
+    "Suit vs Skin, Court, Head_Retopo, Bob_Mass, Bob_Cards, Bob_Drape",
+    "Skin vs Court, Head_Retopo, Bob_Mass, Bob_Cards, Bob_Drape"
+  ],
+  "clip": "0..300 at 30fps, including both ends",
+  "transitions": "A pose to each of 13 test poses in 9 steps (10..90%)",
+  "results": {
+    "LOD0": {
+      "pose": {
+        "samples": 14,
+        "intersections": 0
+      },
+      "transition": {
+        "samples": 117,
+        "intersections": 0
+      },
+      "clip": {
+        "samples": 301,
+        "intersections": 0
+      }
+    },
+    "LOD1": {
+      "pose": {
+        "samples": 14,
+        "intersections": 0
+      },
+      "transition": {
+        "samples": 117,
+        "intersections": 0
+      },
+      "clip": {
+        "samples": 301,
+        "intersections": 0
+      }
+    }
+  }
+}
